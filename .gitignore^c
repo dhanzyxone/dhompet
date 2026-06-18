@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Data user (JANGAN DI-UPLOAD!)
+dhompet_data/
+*.csv
+!requirements.txt
+
+# Streamlit
+.streamlit/
+
+# VS Code
+.vscode/
+.DS_Store
+
+# Env
+.env
+venv/
+env/
+
