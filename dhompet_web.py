@@ -879,7 +879,7 @@ def main_app():
         else:
             st.info("Belum ada data")
     
-        # ============================================
+    # ============================================
     # PREDIKSI (FIXED)
     # ============================================
     elif menu == "Prediksi":
@@ -904,30 +904,15 @@ def main_app():
                 prediksi_df = pd.DataFrame(prediksi_data)
                 st.dataframe(prediksi_df, use_container_width=True, hide_index=True)
                 
-                # === GRAFIK PREDIKSI ===
+                # Grafik prediksi
                 fig, ax = plt.subplots(figsize=(8, 2.5))
-                
-                # Ambil 7 hari terakhir untuk historis
-                df_historis = df.tail(7)
                 hari = list(range(len(df)-7, len(df)))
-                saldo_historis = df_historis['Saldo'].values
-                
-                # PASTIKAN PANJANG SAMA
-                if len(hari) != len(saldo_historis):
-                    hari = list(range(len(df)-len(saldo_historis), len(df)))
-                
+                saldo_historis = df['Saldo'].tail(7).values
                 hari_prediksi = list(range(len(df), len(df)+7))
                 
-                # Plot data historis (PASTIKAN INDENTASI 12 SPASI)
                 ax.plot(hari, saldo_historis, 'o-', label='Historis', color='#6C63FF', linewidth=2, markersize=4)
-                
-                # Plot prediksi
                 ax.plot(hari_prediksi, prediksi, 'o--', label='Prediksi', color='#FF6B6B', linewidth=2, markersize=4)
-                
-                # Garis pemisah
                 ax.axvline(x=len(df)-1, color='gray', linestyle='--', alpha=0.3)
-                
-                # Label dan title
                 ax.set_xlabel('Hari ke-', fontsize=8)
                 ax.set_ylabel('Saldo', fontsize=8)
                 ax.set_title('Prediksi 7 Hari ke Depan', fontsize=10)
@@ -951,6 +936,7 @@ def main_app():
         else:
             st.info("📊 Data minimal 3 hari untuk melakukan prediksi.")
             st.caption("Semakin banyak data, semakin akurat prediksi.")
+    
     # FOOTER
     st.markdown(
         f'<p class="footer">Dhompet — {username} • Project Ujian Akhir</p>',
